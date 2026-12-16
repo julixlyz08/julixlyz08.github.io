@@ -113,6 +113,43 @@ const PROJECTS = [
   },
 
   {
+    // Source: github.com/julixlyz08/final-project (README and docs/contributions.md)
+    id: "ai-agents",
+    tier: "main",
+    title: "Governed AI Agents on Federated Data",
+    context: "Team project (5) · CSUN",
+    date: "Fall 2026",
+    description: "A team of AI agents that answers student-advising questions, where every action is checked by a policy written as code and the risky ones need a human's approval.",
+    highlight: "As governance and CI owner, I built a 23-question test gate (7 adversarial) that turns CI red when a change breaks the agents, proven by a seeded regression (0.74 vs. the 0.85 threshold).",
+    tags: ["Python", "AI agents", "OpenAI API", "Federated learning", "AI governance", "GitHub Actions", "pytest"],
+    image: {
+      src: "assets/images/ai-agents.webp",
+      alt: "Diagram: an advisor's question goes to a coordinator, then four specialist agents; every action passes a policy check (allowed, needs a human yes, or forbidden) and is written to an audit log; a federated model feeds the specialists and a CI evaluation gate tests the system",
+    },
+    links: {
+      github: "https://github.com/julixlyz08/final-project",
+      tableau: "",
+    },
+    details: {
+      question: "Can a team of AI agents help advisors spot students at risk of failing a core course, when privacy rules (FERPA) keep each department's records separate, and how do you make sure the agents only do what they are allowed to?",
+      data: "Synthetic enrollment records from four departments of one college (4,540 enrollments), provided by the instructor. Each department's rows stay in its own file; only model updates are shared.",
+      whatIDid: [
+        "Owned governance and CI: switched the template to the campus consortium (config and federation charter) and kept the agent policy up to date through v1.2.",
+        "Grew the evaluation set to 23 gold questions, 7 of them adversarial, and added policy-override tests for a budget overrun and a model-floor breach.",
+        "Set the CI threshold at 0.85 and proved it with a seeded regression: removing one tool turned CI red at 0.74, and restoring it turned it green.",
+        "Wrote the OpenAI planner's system prompt and the campus routing in the coordinator, recorded the demo traces, ran a leakage test on its own branch, and rewrote the README.",
+      ],
+      findings: [
+        "The federated model reached 0.749 accuracy overall, with every department above the 0.70 floor set in the team's charter.",
+        "The scripted planner passed all 23 test questions. The OpenAI planner passed fewer (48%), but the policy refused every out-of-scope or forbidden call it proposed.",
+        "The policy file did more work than the prompt: even before the prompt was fixed, the policy blocked the language model's attempts to pull too many records or switch departments.",
+        "I argued for making instructor notifications forbidden rather than approval-only, since an approval rule would still allow them whenever someone clicked yes.",
+      ],
+      role: "Team of five, with Man-chi Hsu, Hannah Villasis, Md Abdus Salam and Kathlyn Miller-Francis. I was the governance and CI owner.",
+    },
+  },
+
+  {
     // Source: github.com/julixlyz08/seven-eleven-japan-who-pays (README)
     id: "seven-eleven",
     tier: "main",
@@ -184,43 +221,6 @@ const PROJECTS = [
         "Every host size follows the same seasons, and LA's year is much flatter than Airbnb's worldwide year: a 23% swing in stays vs 80% in revenue.",
       ],
       role: "Independent project: I designed the questions and did all the data work, SQL, modeling and text analysis.",
-    },
-  },
-
-  {
-    // Source: github.com/julixlyz08/final-project (README and docs/contributions.md)
-    id: "ai-agents",
-    tier: "main",
-    title: "Governed AI Agents on Federated Data",
-    context: "Team project (5) · CSUN",
-    date: "Fall 2026",
-    description: "A team of AI agents that answers student-advising questions, where every action is checked by a policy written as code and the risky ones need a human's approval.",
-    highlight: "As governance and CI owner, I built a 23-question test gate (7 adversarial) that turns CI red when a change breaks the agents, proven by a seeded regression (0.74 vs. the 0.85 threshold).",
-    tags: ["Python", "AI agents", "OpenAI API", "Federated learning", "AI governance", "GitHub Actions", "pytest"],
-    image: {
-      src: "assets/images/ai-agents.webp",
-      alt: "Diagram: an advisor's question goes to a coordinator, then four specialist agents; every action passes a policy check (allowed, needs a human yes, or forbidden) and is written to an audit log; a federated model feeds the specialists and a CI evaluation gate tests the system",
-    },
-    links: {
-      github: "https://github.com/julixlyz08/final-project",
-      tableau: "",
-    },
-    details: {
-      question: "Can a team of AI agents help advisors spot students at risk of failing a core course, when privacy rules (FERPA) keep each department's records separate, and how do you make sure the agents only do what they are allowed to?",
-      data: "Synthetic enrollment records from four departments of one college (4,540 enrollments), provided by the instructor. Each department's rows stay in its own file; only model updates are shared.",
-      whatIDid: [
-        "Owned governance and CI: switched the template to the campus consortium (config and federation charter) and kept the agent policy up to date through v1.2.",
-        "Grew the evaluation set to 23 gold questions, 7 of them adversarial, and added policy-override tests for a budget overrun and a model-floor breach.",
-        "Set the CI threshold at 0.85 and proved it with a seeded regression: removing one tool turned CI red at 0.74, and restoring it turned it green.",
-        "Wrote the OpenAI planner's system prompt and the campus routing in the coordinator, recorded the demo traces, ran a leakage test on its own branch, and rewrote the README.",
-      ],
-      findings: [
-        "The federated model reached 0.749 accuracy overall, with every department above the 0.70 floor set in the team's charter.",
-        "The scripted planner passed all 23 test questions. The OpenAI planner passed fewer (48%), but the policy refused every out-of-scope or forbidden call it proposed.",
-        "The policy file did more work than the prompt: even before the prompt was fixed, the policy blocked the language model's attempts to pull too many records or switch departments.",
-        "I argued for making instructor notifications forbidden rather than approval-only, since an approval rule would still allow them whenever someone clicked yes.",
-      ],
-      role: "Team of five, with Man-chi Hsu, Hannah Villasis, Md Abdus Salam and Kathlyn Miller-Francis. I was the governance and CI owner.",
     },
   },
 
