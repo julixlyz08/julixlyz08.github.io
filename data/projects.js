@@ -188,43 +188,42 @@ const PROJECTS = [
   },
 
   {
-    // Source: team memo and github.com/julixlyz08/credit-risk-classification-model (README)
-    id: "credit-risk",
+    // Source: github.com/julixlyz08/final-project (README and docs/contributions.md)
+    id: "ai-agents",
     tier: "main",
-    title: "Credit Risk Classification Model",
-    context: "Team capstone · CSUN",
-    date: "Spring 2026",
-    description: "A model that flags higher-risk loan applicants using only what is known when they apply.",
-    highlight: "Raised the share of risky loans caught from 22% to 86% with a cost-based threshold, cutting total error cost by more than half.",
-    tags: ["Python", "scikit-learn", "Machine learning", "Logistic Regression"],
+    title: "Governed AI Agents on Federated Data",
+    context: "Team project (5) · CSUN",
+    date: "Fall 2026",
+    description: "A team of AI agents that answers student-advising questions, where every action is checked by a policy written as code and the risky ones need a human's approval.",
+    highlight: "As governance and CI owner, I built a 23-question test gate (7 adversarial) that turns CI red when a change breaks the agents, proven by a seeded regression (0.74 vs. the 0.85 threshold).",
+    tags: ["Python", "AI agents", "OpenAI API", "Federated learning", "AI governance", "GitHub Actions", "pytest"],
     image: {
-      src: "assets/images/credit-risk.webp",
-      alt: "Bar chart of test-set ROC-AUC: Random Forest 0.79, Logistic Regression 0.77 (recommended), Decision Tree 0.72, Neural Network 0.71",
+      src: "assets/images/ai-agents.webp",
+      alt: "Diagram: an advisor's question goes to a coordinator, then four specialist agents; every action passes a policy check (allowed, needs a human yes, or forbidden) and is written to an audit log; a federated model feeds the specialists and a CI evaluation gate tests the system",
     },
     links: {
-      github: "https://github.com/julixlyz08/credit-risk-classification-model",
+      github: "https://github.com/julixlyz08/final-project",
       tableau: "",
     },
     details: {
-      question: "Using only information available at the time of application, can we predict which borrowers Lending Club will grade higher-risk (D–G) rather than prime (A–C), and where should the cutoff be set when funding a bad loan costs about 10 times more than declining a good one?",
-      data: "10,000 Lending Club loan applications from early 2018, with 55 fields such as income, credit history, debt load, and loan purpose. About 18.5% of loans are higher-risk, so the classes are imbalanced.",
+      question: "Can a team of AI agents help advisors spot students at risk of failing a core course, when privacy rules (FERPA) keep each department's records separate, and how do you make sure the agents only do what they are allowed to?",
+      data: "Synthetic enrollment records from four departments of one college (4,540 enrollments), provided by the instructor. Each department's rows stay in its own file; only model updates are shared.",
       whatIDid: [
-        "Built an end-to-end scikit-learn pipeline: cleaning, leakage removal, feature engineering (including a credit utilization rate built from the raw data), and a ColumnTransformer for reproducible preprocessing.",
-        "Trained and compared four classifiers (Logistic Regression, Decision Tree, Neural Network, Random Forest) on the same pipeline, looking at both training and test performance.",
-        "Ran a cost sweep across thresholds from 0.10 to 0.70, counting each missed risky loan as 10 cost units and each wrongly declined good loan as 1.",
+        "Owned governance and CI: switched the template to the campus consortium (config and federation charter) and kept the agent policy up to date through v1.2.",
+        "Grew the evaluation set to 23 gold questions, 7 of them adversarial, and added policy-override tests for a budget overrun and a model-floor breach.",
+        "Set the CI threshold at 0.85 and proved it with a seeded regression: removing one tool turned CI red at 0.74, and restoring it turned it green.",
+        "Wrote the OpenAI planner's system prompt and the campus routing in the coordinator, recorded the demo traces, ran a leakage test on its own branch, and rewrote the README.",
       ],
       findings: [
-        "Recommended Logistic Regression: a strong ROC-AUC of 0.77 and by far the smallest gap between training and test results, so it is the most reliable on new applicants.",
-        "Random Forest had a slightly higher AUC (0.79) but overfit badly, dropping from a training F1 of 1.00 to a test F1 of 0.21.",
-        "Loan term was the strongest predictor: borrowers requesting 60-month loans are more likely to be graded higher-risk.",
-        "A 0.10 threshold had the lowest total cost: 1,362 cost units vs. 2,962 at the default 0.5 threshold, with recall rising from 22% to 86%.",
-        "Suggested using the model as an automatic pre-screen that flags applications for underwriter review, retrained at least every quarter.",
+        "The federated model reached 0.749 accuracy overall, with every department above the 0.70 floor set in the team's charter.",
+        "The scripted planner passed all 23 test questions. The OpenAI planner passed fewer (48%), but the policy refused every out-of-scope or forbidden call it proposed.",
+        "The policy file did more work than the prompt: even before the prompt was fixed, the policy blocked the language model's attempts to pull too many records or switch departments.",
+        "I argued for making instructor notifications forbidden rather than approval-only, since an approval rule would still allow them whenever someone clicked yes.",
       ],
-      role: "Team of two, with Hannah Rika-Villasis. We each wrote the full pipeline independently, then compared our approaches and combined the strongest parts of both. I also wrote the project memo.",
+      role: "Team of five, with Man-chi Hsu, Hannah Villasis, Md Abdus Salam and Kathlyn Miller-Francis. I was the governance and CI owner.",
     },
   },
 
-  // Future: add the AI agents class project here when it is finished.
 ];
 
 /* =============================================================
@@ -233,6 +232,15 @@ const PROJECTS = [
    ============================================================= */
 
 const MORE_PROJECTS = [
+  {
+    title: "Credit Risk Classification Model",
+    summary: "A team capstone that flags higher-risk Lending Club loan applicants; Logistic Regression chosen for its stable results, with a cost-based 0.10 decision threshold.",
+    tools: ["Python", "scikit-learn", "Machine learning"],
+    date: "Spring 2026",
+    links: [
+      { label: "GitHub", href: "https://github.com/julixlyz08/credit-risk-classification-model" },
+    ],
+  },
   {
     title: "Movie Profitability Analysis",
     summary: "Which films earn the best return? 5,651 releases from the TMDB API, analyzed in Python and SQL, with a Tableau dashboard.",

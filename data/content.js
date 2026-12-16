@@ -84,7 +84,7 @@ const SITE_CONTENT = {
       location: "",
       dates: "Expected May 2027",
       gpa: "3.95",
-      details: "Key courses: Database Management, Data Visualization & Communication, Data Mining & Predictive Analytics, Programming, AI Governance, Prescriptive Analytics for Business.",
+      details: "Key courses: Database Management, Data Visualization & Communication, Data Mining & Predictive Analytics, Programming, AI Governance, Prescriptive Analytics for Business, Supply Chain Analytics.",
     },
     {
       degree: "Certificate, Digital Marketing & Business and Management of Entertainment",
@@ -106,6 +106,18 @@ const SITE_CONTENT = {
 
   // Shown under Education. Most recent first. Leave link "" if there is none.
   certifications: [
+    {
+      name: "Databases and SQL for Data Science with Python",
+      issuer: "IBM · Coursera",
+      date: "Dec 2026",
+      link: "https://www.coursera.org/account/accomplishments/verify/M0YQB07EPX3D",
+    },
+    {
+      name: "Python Project for Data Engineering",
+      issuer: "IBM · Coursera",
+      date: "Nov 2026",
+      link: "https://www.coursera.org/account/accomplishments/verify/R2NT85PZHF8R",
+    },
     {
       name: "Data Analysis and Visualization with Python",
       issuer: "Microsoft · Coursera",
@@ -164,17 +176,17 @@ const SITE_CONTENT = {
       items: ["Tableau", "Excel", "matplotlib"],
     },
     {
-      group: "Languages",
-      items: ["French (Native)", "English (Bilingual)"],
+      group: "AI & Engineering",
+      items: ["AI agents", "AI governance", "Federated learning", "OpenAI API", "GitHub Actions (CI)", "pytest"],
     },
     {
-      group: "Currently learning",
-      items: ["AI agents"],
+      group: "Languages",
+      items: ["French (Native)", "English (Bilingual)"],
     },
   ],
 
   // Shown in the footer. Change it whenever you update the site.
-  lastUpdated: "October 2026",
+  lastUpdated: "December 2026",
 
   contact: {
     text: "I'm open to data analyst opportunities. The best way to reach me is by email, and I'm happy to connect on LinkedIn too.",
