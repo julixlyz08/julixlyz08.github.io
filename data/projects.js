@@ -9,6 +9,7 @@
    - id:          short unique name, no spaces (used internally)
    - context:     e.g. "Team capstone · CSUN"
    - highlight:   one key result shown on the card ("" to hide)
+   - categories:  filter ids from PROJECT_FILTERS (above PROJECTS), e.g. ["finance"]
    - image.src:   screenshot path, e.g. "assets/images/credit-risk.webp"
    - image.full:  optional bigger version shown when the screenshot is clicked
                   (leave "" to show a "coming soon" placeholder)
@@ -22,10 +23,21 @@
    - Anything starting with "TODO" shows as a highlighted reminder.
    ============================================================= */
 
+// Project filters, shown as buttons above the projects. "All" is added automatically.
+// To add a filter: add a line here, then add its id to the projects' categories.
+const PROJECT_FILTERS = [
+  { id: "finance", label: "Finance & Valuation" },
+  { id: "supply-chain", label: "Supply Chain & Operations" },
+  { id: "forecasting", label: "Forecasting" },
+  { id: "ai-ml", label: "AI & Machine Learning" },
+  { id: "media-consumer", label: "Media & Consumer" },
+];
+
 const PROJECTS = [
   {
     // Source: github.com/julixlyz08/robinhood-unbundled (README and outputs/)
     id: "robinhood",
+    categories: ["finance", "forecasting"],
     tier: "featured",
     title: "Robinhood, Unbundled",
     context: "Personal project",
@@ -64,6 +76,7 @@ const PROJECTS = [
   {
     // Sources: the READMEs of the four repos below, and CONCLUSION.md in amc-debt-and-survival.
     id: "amc-series",
+    categories: ["finance", "forecasting", "media-consumer"],
     tier: "main",
     title: "AMC: From Box Office to Balance Sheet",
     context: "Personal project series · 4 parts",
@@ -115,6 +128,7 @@ const PROJECTS = [
   {
     // Source: github.com/julixlyz08/final-project (README and docs/contributions.md)
     id: "ai-agents",
+    categories: ["ai-ml"],
     tier: "main",
     title: "Governed AI Agents on Federated Data",
     context: "Team project (5) · CSUN",
@@ -152,6 +166,7 @@ const PROJECTS = [
   {
     // Source: github.com/julixlyz08/seven-eleven-japan-who-pays (README)
     id: "seven-eleven",
+    categories: ["finance", "supply-chain"],
     tier: "main",
     title: "7-Eleven Japan: Who Pays?",
     context: "Personal project",
@@ -189,6 +204,7 @@ const PROJECTS = [
   {
     // Source: github.com/julixlyz08/airbnb-who-the-hosts-are (README)
     id: "airbnb",
+    categories: ["media-consumer"],
     tier: "main",
     title: "Airbnb in Los Angeles: Who the Hosts Are",
     context: "Personal project",
@@ -234,6 +250,7 @@ const PROJECTS = [
 const MORE_PROJECTS = [
   {
     title: "Credit Risk Classification Model",
+    categories: ["finance", "ai-ml"],
     summary: "A team capstone that flags higher-risk Lending Club loan applicants; Logistic Regression chosen for its stable results, with a cost-based 0.10 decision threshold.",
     tools: ["Python", "scikit-learn", "Machine learning"],
     date: "Spring 2026",
@@ -243,6 +260,7 @@ const MORE_PROJECTS = [
   },
   {
     title: "Movie Profitability Analysis",
+    categories: ["media-consumer"],
     summary: "Which films earn the best return? 5,651 releases from the TMDB API, analyzed in Python and SQL, with a Tableau dashboard.",
     tools: ["Python", "SQL", "Tableau"],
     date: "Fall 2026",
@@ -253,6 +271,7 @@ const MORE_PROJECTS = [
   },
   {
     title: "Stock Data Pipeline",
+    categories: ["finance"],
     summary: "A Python pipeline that pulls 100 days of Intel stock prices from a REST API, scores volatility and buy/sell/hold signals, and stores them in SQLite.",
     tools: ["Python", "REST API", "SQLite"],
     date: "Spring 2026",

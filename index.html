@@ -84,6 +84,9 @@
     <section class="section section-tinted" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <h2 class="section-title" id="projects-title">Projects</h2>
+        <!-- Filter buttons (filled in by js/main.js from PROJECT_FILTERS in data/projects.js) -->
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by area"></div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
         <!-- Projects come in three sizes (set by "tier" in data/projects.js) -->
         <div class="project-featured" id="project-featured"></div>
         <div class="project-grid" id="project-main"></div>

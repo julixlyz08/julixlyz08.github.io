@@ -170,7 +170,8 @@ function renderProjectCard(project) {
     .join("");
 
   return `
-    <article class="project-card project-${tier}" id="project-${escapeHtml(project.id)}">
+    <article class="project-card project-${tier}" id="project-${escapeHtml(project.id)}"
+             data-categories="${escapeHtml((project.categories || []).join(" "))}">
       <div class="project-main">
         ${
           hasImage
@@ -222,7 +223,7 @@ function renderMoreProjects(projects, githubUrl) {
   const rows = projects
     .map(
       (p) => `
-      <li class="more-item">
+      <li class="more-item" data-categories="${escapeHtml((p.categories || []).join(" "))}">
         <div class="more-text">
           <p class="more-title">${escapeHtml(p.title)} <span class="more-date">${escapeHtml(p.date)}</span></p>
           <p class="more-summary">${escapeHtml(p.summary)}</p>
@@ -360,6 +361,61 @@ function setupProjectToggles() {
   });
 }
 
+/* ---------- Project filters ---------- */
+// Buttons above the projects. Each card lists its categories in data-categories;
+// a filter hides the cards that don't have it. The choice is kept in the address
+// (e.g. #projects/supply-chain) so a pre-filtered link can be shared.
+
+function setupProjectFilters() {
+  const bar = document.getElementById("filter-bar");
+  const filters = typeof PROJECT_FILTERS === "undefined" ? [] : PROJECT_FILTERS;
+  if (!bar || filters.length === 0) return;
+
+  const all = [{ id: "all", label: "All" }, ...filters];
+  bar.innerHTML = all
+    .map((f) => `<button type="button" class="filter-button" data-filter="${escapeHtml(f.id)}" aria-pressed="false">${escapeHtml(f.label)}</button>`)
+    .join("");
+
+  function applyFilter(id, updateAddress) {
+    const items = document.querySelectorAll("#projects [data-categories]");
+    let shown = 0;
+    items.forEach((item) => {
+      const match = id === "all" || item.dataset.categories.split(" ").includes(id);
+      item.hidden = !match;
+      if (match) shown += 1;
+    });
+
+    // Hide the "More projects" heading when none of its rows match
+    const more = document.getElementById("more-projects");
+    if (more) {
+      const anyMore = more.querySelector(".more-item:not([hidden])") !== null;
+      more.querySelectorAll(".subsection-title, .more-list").forEach((el) => (el.hidden = !anyMore));
+    }
+
+    bar.querySelectorAll(".filter-button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
+    const label = all.find((f) => f.id === id).label;
+    document.getElementById("filter-status").textContent =
+      id === "all" ? "" : `Showing ${shown} of ${items.length} projects in ${label}.`;
+
+    if (updateAddress) history.replaceState(null, "", id === "all" ? "#projects" : `#projects/${id}`);
+  }
+
+  bar.addEventListener("click", (event) => {
+    const button = event.target.closest(".filter-button");
+    if (button) applyFilter(button.dataset.filter, true);
+  });
+
+  // Open with a filter already chosen when the link asks for one, e.g. #projects/finance
+  function fromAddress() {
+    const match = location.hash.match(/^#projects\/([a-z-]+)$/);
+    const id = match && all.some((f) => f.id === match[1]) ? match[1] : "all";
+    applyFilter(id, false);
+    if (match) document.getElementById("projects").scrollIntoView();
+  }
+  window.addEventListener("hashchange", fromAddress);
+  fromAddress();
+}
+
 /* ---------- Reading panel: details of the medium-size project cards ---------- */
 
 function setupDetailsViewer() {
@@ -464,6 +520,7 @@ renderCertifications(SITE_CONTENT);
 renderSkills(SITE_CONTENT);
 renderContact(SITE_CONTENT);
 setupProjectToggles();
+setupProjectFilters();
 setupDetailsViewer();
 setupImageViewer();
 setupTimelineMarker();
