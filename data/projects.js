@@ -8,6 +8,7 @@
    Field guide:
    - id:          short unique name, no spaces (used internally)
    - context:     e.g. "Team capstone · CSUN"
+   - shortDescription: optional; for the featured project, used on its regular-size card
    - highlight:   one key result shown on the card ("" to hide)
    - categories:  filter ids from PROJECT_FILTERS (above PROJECTS), e.g. ["finance"]
    - image.src:   screenshot path, e.g. "assets/images/credit-risk.webp"
@@ -43,6 +44,8 @@ const PROJECTS = [
     context: "Personal project",
     date: "Fall 2026",
     description: "Robinhood reports revenue for each product but profit only for the whole company. I split it into five businesses, estimated each one's profit and value, and forecast its Q3 2026 revenue nine days before the earnings report.",
+    // Shorter description used when a filter shows this project as a regular-size card
+    shortDescription: "Robinhood split into five businesses, with a Q3 2026 revenue forecast scored against the reported results.",
     highlight: "My Q3 2026 revenue forecast landed within 0.6% of reported revenue, and was more accurate line by line than the Zacks analyst consensus.",
     tags: ["Python", "pandas", "Forecasting", "Backtesting", "Financial modeling", "Valuation", "Tableau"],
     image: {

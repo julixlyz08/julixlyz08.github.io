@@ -214,8 +214,16 @@ function renderProjectCard(project) {
 }
 
 function renderProjects(projects) {
-  fill("project-featured", projects.filter((p) => p.tier === "featured").map(renderProjectCard).join(""));
-  fill("project-main", projects.filter((p) => p.tier !== "featured").map(renderProjectCard).join(""));
+  const featured = projects.filter((p) => p.tier === "featured");
+  fill("project-featured", featured.map(renderProjectCard).join(""));
+
+  // The featured project also gets a regular-size copy at the start of the grid.
+  // It stays hidden under "All" and replaces the big card when a filter is on
+  // (see setupProjectFilters). The copy gets its own id so nothing is duplicated.
+  const compactCopies = featured
+    .map((p) => renderProjectCard({ ...p, tier: "main", id: `${p.id}-compact`, description: p.shortDescription || p.description }))
+    .map((html) => html.replace("<article ", '<article data-compact-copy="true" hidden '));
+  fill("project-main", compactCopies.join("") + projects.filter((p) => p.tier !== "featured").map(renderProjectCard).join(""));
 }
 
 // Smaller projects: one compact row each, then a link to everything on GitHub.
@@ -379,10 +387,15 @@ function setupProjectFilters() {
   function applyFilter(id, updateAddress) {
     const items = document.querySelectorAll("#projects [data-categories]");
     let shown = 0;
+    let total = 0;
     items.forEach((item) => {
       const match = id === "all" || item.dataset.categories.split(" ").includes(id);
-      item.hidden = !match;
-      if (match) shown += 1;
+      // Featured project: big card under "All", regular-size copy under a filter
+      const isCopy = item.dataset.compactCopy === "true";
+      const isFeatured = item.classList.contains("project-featured");
+      item.hidden = !match || (isCopy && id === "all") || (isFeatured && id !== "all");
+      if (!isCopy) total += 1;
+      if (match && !isCopy) shown += 1;
     });
 
     // Hide the "More projects" heading when none of its rows match
@@ -395,7 +408,7 @@ function setupProjectFilters() {
     bar.querySelectorAll(".filter-button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
     const label = all.find((f) => f.id === id).label;
     document.getElementById("filter-status").textContent =
-      id === "all" ? "" : `Showing ${shown} of ${items.length} projects in ${label}.`;
+      id === "all" ? "" : `Showing ${shown} of ${total} projects in ${label}.`;
 
     if (updateAddress) history.replaceState(null, "", id === "all" ? "#projects" : `#projects/${id}`);
   }
