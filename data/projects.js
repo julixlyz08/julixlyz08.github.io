@@ -42,7 +42,6 @@ const PROJECTS = [
     tier: "featured",
     title: "Robinhood, Unbundled",
     context: "Personal project",
-    date: "Fall 2026",
     description: "Robinhood reports revenue for each product but profit only for the whole company. I split it into five businesses, estimated each one's profit and value, and forecast its Q3 2026 revenue nine days before the earnings report.",
     // Shorter description used when a filter shows this project as a regular-size card
     shortDescription: "Robinhood split into five businesses, with a Q3 2026 revenue forecast scored against the reported results.",
@@ -83,7 +82,6 @@ const PROJECTS = [
     tier: "main",
     title: "AMC: From Box Office to Balance Sheet",
     context: "Personal project series · 4 parts",
-    date: "Fall 2026",
     description: "Four connected projects that follow AMC from the box office to the balance sheet, built from every AMC 10-Q and 10-K.",
     highlight: "AMC needs about 168 million U.S. guests a year to stop burning cash. It has 165 million, and $3.2bn of debt falls due in 2029.",
     tags: ["Python", "pandas", "statsmodels", "Tableau", "SEC XBRL", "Forecasting", "Financial modeling", "Statistical testing"],
@@ -135,7 +133,6 @@ const PROJECTS = [
     tier: "main",
     title: "Governed AI Agents on Federated Data",
     context: "Team project (5) · CSUN",
-    date: "Fall 2026",
     description: "A team of AI agents that answers student-advising questions, where every action is checked by a policy written as code and the risky ones need a human's approval.",
     highlight: "As governance and CI owner, I built a 23-question test gate (7 adversarial) that turns CI red when a change breaks the agents, proven by a seeded regression (0.74 vs. the 0.85 threshold).",
     tags: ["Python", "AI agents", "OpenAI API", "Federated learning", "AI governance", "GitHub Actions", "pytest"],
@@ -173,7 +170,6 @@ const PROJECTS = [
     tier: "main",
     title: "7-Eleven Japan: Who Pays?",
     context: "Personal project",
-    date: "Fall 2026",
     description: "A four-part look at Japan's largest convenience-store chain, built only from public data.",
     highlight: "Rising wages land on store owners, not head office: by FY2030 an owner's profit roughly halves while head office's take grows 14%.",
     tags: ["Python", "pandas", "statsmodels", "Spatial analysis", "Panel regression", "Monte Carlo", "Valuation"],
@@ -211,7 +207,6 @@ const PROJECTS = [
     tier: "main",
     title: "Airbnb in Los Angeles: Who the Hosts Are",
     context: "Personal project",
-    date: "Fall 2026",
     description: "Four parts on how host size shapes prices, reviews and seasons in Los Angeles.",
     highlight: "Large hosts' 15% price premium mostly reflects bigger homes: like-for-like, it shrinks to 2–5%, within what could be chance.",
     tags: ["SQL", "SQLite", "Python", "statsmodels", "Regression", "Text analysis", "Time series"],
@@ -256,7 +251,6 @@ const MORE_PROJECTS = [
     categories: ["finance", "ai-ml"],
     summary: "A team capstone that flags higher-risk Lending Club loan applicants; Logistic Regression chosen for its stable results, with a cost-based 0.10 decision threshold.",
     tools: ["Python", "scikit-learn", "Machine learning"],
-    date: "Spring 2026",
     links: [
       { label: "GitHub", href: "https://github.com/julixlyz08/credit-risk-classification-model" },
     ],
@@ -266,7 +260,6 @@ const MORE_PROJECTS = [
     categories: ["media-consumer"],
     summary: "Which films earn the best return? 5,651 releases from the TMDB API, analyzed in Python and SQL, with a Tableau dashboard.",
     tools: ["Python", "SQL", "Tableau"],
-    date: "Fall 2026",
     links: [
       { label: "GitHub", href: "https://github.com/julixlyz08/movie_profitability_analysis" },
       { label: "Tableau", href: "https://public.tableau.com/app/profile/julie.loyez/viz/WhatMakesaMovieProfitable_17913327259050/MovieProfitabilityDashboard" },
@@ -277,7 +270,6 @@ const MORE_PROJECTS = [
     categories: ["finance"],
     summary: "A Python pipeline that pulls 100 days of Intel stock prices from a REST API, scores volatility and buy/sell/hold signals, and stores them in SQLite.",
     tools: ["Python", "REST API", "SQLite"],
-    date: "Spring 2026",
     links: [
       { label: "GitHub", href: "https://github.com/julixlyz08/stock-data-pipeline" },
     ],

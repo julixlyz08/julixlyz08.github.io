@@ -939,7 +939,6 @@ h1, h2, h3, h4,
 .timeline-date,
 .card-date,
 .cert-meta,
-.more-date,
 .project-tools,
 .hero-label {
   font-family: var(--font-mono);
@@ -1073,13 +1072,6 @@ h1, h2, h3, h4,
   margin: 0;
   font-weight: 600;
   color: var(--color-aubergine);
-}
-
-.more-date {
-  margin-left: 0.5rem;
-  font-size: 0.82rem;
-  font-weight: 400;
-  color: var(--color-text-muted);
 }
 
 .more-summary {

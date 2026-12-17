@@ -144,7 +144,7 @@ function renderProjectCard(project) {
   const imageSrc = hasImage ? project.image.src : "assets/images/placeholder.svg";
   const imageAlt = hasImage ? project.image.alt : `Screenshot coming soon for ${project.title}`;
 
-  const meta = [project.context, project.date]
+  const meta = [project.context]
     .filter(hasValue)
     .map((part) => (isTodo(part) ? todoNote(part, true) : escapeHtml(part)))
     .join(" · ");
@@ -233,7 +233,7 @@ function renderMoreProjects(projects, githubUrl) {
       (p) => `
       <li class="more-item" data-categories="${escapeHtml((p.categories || []).join(" "))}">
         <div class="more-text">
-          <p class="more-title">${escapeHtml(p.title)} <span class="more-date">${escapeHtml(p.date)}</span></p>
+          <p class="more-title">${escapeHtml(p.title)}</p>
           <p class="more-summary">${escapeHtml(p.summary)}</p>
           <p class="project-tools"><span class="visually-hidden">Tools used: </span>${p.tools.map(escapeHtml).join(" · ")}</p>
         </div>
@@ -388,6 +388,7 @@ function setupProjectFilters() {
     const items = document.querySelectorAll("#projects [data-categories]");
     let shown = 0;
     let total = 0;
+    let shownMore = 0; // how many of the shown projects are in the "More projects" list
     items.forEach((item) => {
       const match = id === "all" || item.dataset.categories.split(" ").includes(id);
       // Featured project: big card under "All", regular-size copy under a filter
@@ -396,6 +397,7 @@ function setupProjectFilters() {
       item.hidden = !match || (isCopy && id === "all") || (isFeatured && id !== "all");
       if (!isCopy) total += 1;
       if (match && !isCopy) shown += 1;
+      if (match && item.classList.contains("more-item")) shownMore += 1;
     });
 
     // Hide the "More projects" heading when none of its rows match
@@ -408,7 +410,10 @@ function setupProjectFilters() {
     bar.querySelectorAll(".filter-button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
     const label = all.find((f) => f.id === id).label;
     document.getElementById("filter-status").textContent =
-      id === "all" ? "" : `Showing ${shown} of ${total} projects in ${label}.`;
+      id === "all"
+        ? ""
+        : `Showing ${shown} of ${total} projects in ${label}` +
+          (shownMore > 0 ? ` (${shownMore} in More projects below).` : ".");
 
     if (updateAddress) history.replaceState(null, "", id === "all" ? "#projects" : `#projects/${id}`);
   }
