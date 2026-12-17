@@ -405,6 +405,9 @@ function setupProjectFilters() {
     if (more) {
       const anyMore = more.querySelector(".more-item:not([hidden])") !== null;
       more.querySelectorAll(".subsection-title, .more-list").forEach((el) => (el.hidden = !anyMore));
+      // Name the heading after the active filter, e.g. "More in Finance & Valuation"
+      const heading = more.querySelector(".subsection-title");
+      if (heading) heading.textContent = id === "all" ? "More projects" : `More in ${all.find((f) => f.id === id).label}`;
     }
 
     bar.querySelectorAll(".filter-button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === id)));
