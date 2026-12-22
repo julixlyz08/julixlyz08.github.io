@@ -127,6 +127,44 @@ const PROJECTS = [
   },
 
   {
+    // Source: github.com/julixlyz08/walmart-demand-to-inventory (README and outputs/)
+    id: "walmart",
+    categories: ["supply-chain", "forecasting"],
+    tier: "main",
+    title: "Walmart: From Demand Forecast to Inventory Decision",
+    context: "Personal project",
+    description: "Forecasts weekly sales for 3,331 store-department series, then turns the forecast errors into how much stock to hold.",
+    highlight: "Covering 95% of store-department-weeks takes about 32% extra stock in a normal week and 50% in a holiday week. Aiming for 99% more than doubles it.",
+    tags: ["Python", "pandas", "scikit-learn", "statsmodels", "Forecasting", "Backtesting", "Safety stock", "Panel regression"],
+    image: {
+      src: "assets/images/walmart.webp",
+      alt: "Bar chart of extra stock needed on top of the forecast: 21% in normal weeks and 33% in holiday weeks to cover 90% of cases, 32% and 50% to cover 95%, 75% and 102% to cover 99%",
+    },
+    links: {
+      github: "https://github.com/julixlyz08/walmart-demand-to-inventory",
+      tableau: "",
+    },
+    details: {
+      question: "How well can Walmart's weekly sales be forecast by store and department, and what does that forecast mean for how much stock to hold, especially around holidays?",
+      data: "Kaggle's Walmart Store Sales Forecasting competition: 421,570 rows of weekly sales for 45 stores and 81 departments, February 2010 to October 2012, with holidays and markdowns. The competition rules keep the data confidential, so only aggregated results are published.",
+      whatIDid: [
+        "Built one clean weekly table and studied what drives sales: season, holidays, department and store type.",
+        "Compared a gradient-boosting model with simple methods in a 52-week rolling backtest (13 forecast dates, 1 to 4 weeks ahead), with a check that no future sales leak into the forecasts.",
+        "Turned the forecast errors into safety stock for 90%, 95% and 99% service, tested the sizing rules on new weeks, and weighed lost sales against leftover stock in holiday weeks.",
+        "Measured whether markdowns lift sales, with regressions that compare each store with itself in the same weeks as the others.",
+      ],
+      findings: [
+        "Gradient boosting cut the forecast error (WMAE, which counts holiday weeks five times) by 7% against the best simple method, the same week last year.",
+        "It did not win in holiday weeks: it under-forecast Thanksgiving 2011 by 10%, while last year's sales landed within about 1%.",
+        "The last points of service are the expensive ones: across the 45 stores, about $15M of extra stock a week for 95% service and $35M for 99%. On new weeks, neither sizing rule actually reached 99% (best: 96.8%).",
+        "The right holiday buffer depends on what a lost sale costs. If it costs three times a leftover dollar, a 90% buffer is the cheapest at Thanksgiving; at five times, a 95% buffer is.",
+        "Doubling markdowns seems to lift sales by 27%, but only 0.6% is left with store and week controls, and that is not clearly different from zero.",
+      ],
+      role: "Independent project: I designed the questions and did all the data work, modeling and analysis.",
+    },
+  },
+
+  {
     // Source: github.com/julixlyz08/final-project (README and docs/contributions.md)
     id: "ai-agents",
     categories: ["ai-ml"],
@@ -200,44 +238,6 @@ const PROJECTS = [
     },
   },
 
-  {
-    // Source: github.com/julixlyz08/airbnb-who-the-hosts-are (README)
-    id: "airbnb",
-    categories: ["media-consumer"],
-    tier: "main",
-    title: "Airbnb in Los Angeles: Who the Hosts Are",
-    context: "Personal project",
-    description: "Four parts on how host size shapes prices, reviews and seasons in Los Angeles.",
-    highlight: "Large hosts' 15% price premium mostly reflects bigger homes: like-for-like, it shrinks to 2–5%, within what could be chance.",
-    tags: ["SQL", "SQLite", "Python", "statsmodels", "Regression", "Text analysis", "Time series"],
-    image: {
-      src: "assets/images/airbnb.webp",
-      alt: "Bar chart: single-listing hosts are 67% of short-term hosts with 40% of listings, while hosts with 6+ listings are 11% of hosts with 37% of listings",
-    },
-    links: {
-      github: "https://github.com/julixlyz08/airbnb-who-the-hosts-are",
-      tableau: "",
-    },
-    details: {
-      question: "How does the type of host (1 listing, 2–5, or 6+) change what guests pay, what they experience, and when they travel?",
-      data: "Inside Airbnb listings and reviews for the City of Los Angeles: four snapshots from December 2025 to September 2026 and about 230,000 English reviews (licensed CC BY 4.0). Airbnb's quarterly revenue and nights booked from its 10-Q and 10-K filings, 2023–2025.",
-      whatIDid: [
-        "Built a SQLite database from four listing snapshots and answered the market-structure questions in SQL: concentration, neighbourhoods and turnover.",
-        "Estimated the price gap by host size on 4,376 listings with regressions that add controls step by step, standard errors clustered by host, and robustness checks.",
-        "Analyzed about 230,000 reviews with keyword topics and a 'mentions a problem' marker, comparing similar homes in the same neighbourhood.",
-        "Built seasonal indexes from monthly reviews, caught a pattern that came from how the data is built, and compared LA's seasons with Airbnb's quarterly results.",
-      ],
-      findings: [
-        "11% of short-term hosts have 6+ listings and hold 37% of short-term listings; in Koreatown, Hollywood and Downtown, it is 67–71%.",
-        "About three-quarters of LA listings require stays of 30 nights or more, in every host group.",
-        "Large hosts charge about 15% more before adjustment, about zero once home size is accounted for, and 2–5% with every control: within what could be chance in most versions of the model.",
-        "Guests mention problems more often at large hosts' listings (about 5% of reviews vs 2%) and rate them slightly lower, even when comparing similar homes.",
-        "Every host size follows the same seasons, and LA's year is much flatter than Airbnb's worldwide year: a 23% swing in stays vs 80% in revenue.",
-      ],
-      role: "Independent project: I designed the questions and did all the data work, SQL, modeling and text analysis.",
-    },
-  },
-
 ];
 
 /* =============================================================
@@ -246,6 +246,15 @@ const PROJECTS = [
    ============================================================= */
 
 const MORE_PROJECTS = [
+  {
+    title: "Airbnb in Los Angeles: Who the Hosts Are",
+    categories: ["media-consumer"],
+    summary: "How host size shapes prices, reviews and seasons: large hosts' 15% price premium mostly reflects bigger homes, and shrinks to 2–5% like-for-like.",
+    tools: ["SQL", "Python", "statsmodels", "Text analysis"],
+    links: [
+      { label: "GitHub", href: "https://github.com/julixlyz08/airbnb-who-the-hosts-are" },
+    ],
+  },
   {
     title: "Credit Risk Classification Model",
     categories: ["finance", "ai-ml"],
